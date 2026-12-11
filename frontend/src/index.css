@@ -1,0 +1,387 @@
+
+:root {
+  --ink: #17233c;
+  --paper: #f3f6fa;
+  --card: #fff;
+  --line: #cbd5e3;
+  --accent: #2453c9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+header {
+  background: var(--ink);
+  color: #fff;
+  padding: 1rem max(1rem, calc(50% - 31rem));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+header h1, header p, h2, h3, li p {
+  margin: 0 0 .25rem;
+}
+
+header button {
+  background: transparent;
+  color: #fff;
+  margin-left: .75rem;
+}
+
+main {
+  max-width: 64rem;
+  width: 100%;
+  margin: auto;
+  padding: 1rem;
+  flex: 1;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-bottom: 1rem;
+}
+
+.stats button {
+  flex: 1 1 8rem;
+}
+
+.stats strong {
+  display: block;
+  font-size: 1.6rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 18rem 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+@media (max-width: 45rem) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+form, li {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+label {
+  display: block;
+  margin-bottom: .6rem;
+}
+
+input, select, textarea, button {
+  font: inherit;
+  color: inherit;
+  padding: .4rem .6rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--card);
+}
+
+form input, form select, textarea, input[type=search] {
+  width: 100%;
+}
+
+button {
+  cursor: pointer;
+}
+
+button[aria-pressed=true] {
+  border: 2px solid var(--accent);
+}
+
+.primary {
+  background: var(--accent);
+  color: #fff;
+  margin-right: .5rem;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: .75rem;
+}
+
+li {
+  border-left: 6px solid var(--accent);
+  overflow-wrap: anywhere;
+}
+
+li.Assessment {
+  border-left-color: #8250c4;
+}
+
+li.Interview {
+  border-left-color: #c98300;
+}
+
+li.Selected {
+  border-left-color: #16875a;
+}
+
+li.Rejected {
+  border-left-color: #b83a3a;
+}
+
+li select, li button {
+  margin: .4rem .4rem 0 0;
+}
+
+.error {
+  color: #a11d1d;
+}
+
+/* AUTHENTICATION */
+
+.auth {
+  min-height: 85vh;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.auth aside {
+  background: linear-gradient(150deg, var(--ink), var(--accent));
+  color: #fff;
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.auth aside h1 {
+  font-size: 2.5rem;
+  margin: 0;
+}
+
+.auth form {
+  width: min(24rem, 90%);
+  margin: auto;
+  padding: 2rem;
+  box-shadow: 0 12px 30px #17233c1f;
+}
+
+.auth .primary {
+  width: 100%;
+  padding: .7rem;
+}
+
+.link {
+  border: 0;
+  background: none;
+  color: var(--accent);
+  width: 100%;
+  margin-top: .75rem;
+}
+
+@media (max-width: 45rem) {
+  .auth {
+    grid-template-columns: 1fr;
+  }
+
+  .auth aside {
+    padding: 1.5rem;
+  }
+}
+
+/* ROOT */
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-weight: 700;
+}
+
+/* ACCOUNT */
+
+.account {
+  position: relative;
+}
+
+.account > button {
+  background: var(--card);
+  color: var(--ink);
+  margin: 0;
+}
+
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--accent);
+  color: #fff;
+  vertical-align: middle;
+}
+
+.menu {
+  position: absolute;
+  right: 0;
+  top: 110%;
+  z-index: 2;
+  display: grid;
+  min-width: 10rem;
+  background: var(--card);
+  box-shadow: 0 8px 20px #0003;
+}
+
+.menu button {
+  color: var(--ink);
+  margin: 0;
+}
+
+/* POPUP */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #0008;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.panel {
+  position: relative;
+  background: var(--card);
+  padding: 2.5rem 1.5rem 1.5rem;
+  border-radius: 10px;
+  width: min(28rem, 92%);
+  max-height: 90vh;
+  overflow: auto;
+}
+
+.panel input {
+  width: 100%;
+}
+
+/* PASSWORD STRENGTH */
+
+.strength {
+  margin-bottom: .6rem;
+}
+
+.strength meter {
+  width: 100%;
+}
+
+/* FOOTER */
+
+footer {
+  background: var(--ink);
+  color: #fff;
+  text-align: center;
+  padding: 1.5rem;
+}
+
+/* ======================================
+   UNIVERSAL POPUP CLOSE BUTTON
+   ====================================== */
+
+.overlay .panel {
+  position: relative !important;
+}
+
+/* Recognized close buttons */
+
+.overlay .panel button.close-btn,
+.overlay .panel button.close-button,
+.overlay .panel button[aria-label="Close"],
+.overlay .panel button[aria-label="close"],
+.overlay .panel button[title="Close"] {
+  position: absolute !important;
+  top: 10px !important;
+  right: 10px !important;
+  bottom: auto !important;
+  left: auto !important;
+
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+
+  padding: 0 !important;
+  margin: 0 !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  background: transparent !important;
+  border: none !important;
+  border-radius: 50% !important;
+
+  color: var(--ink) !important;
+  font-size: 0 !important;
+  line-height: 1 !important;
+
+  cursor: pointer !important;
+  z-index: 1001 !important;
+}
+
+/* Show X even if the original button says Close */
+
+.overlay .panel button.close-btn::after,
+.overlay .panel button.close-button::after,
+.overlay .panel button[aria-label="Close"]::after,
+.overlay .panel button[aria-label="close"]::after,
+.overlay .panel button[title="Close"]::after {
+  content: "×";
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+/* Hover */
+
+.overlay .panel button.close-btn:hover,
+.overlay .panel button.close-button:hover,
+.overlay .panel button[aria-label="Close"]:hover,
+.overlay .panel button[aria-label="close"]:hover,
+.overlay .panel button[title="Close"]:hover {
+  background: #e8edf5 !important;
+  color: var(--accent) !important;
+}
+
+/* MOBILE */
+
+@media (max-width: 45rem) {
+  .overlay {
+    padding: .75rem;
+  }
+
+  .panel {
+    width: 100%;
+    max-height: 90vh;
+  }
+}

@@ -1,0 +1,12 @@
+const jwt = require('jsonwebtoken');
+
+// Allow the request only if it carries a valid token
+module.exports = function protect(req, res, next) {
+  const token = req.headers.authorization?.split(' ')[1];
+  try {
+    req.userId = jwt.verify(token, process.env.JWT_SECRET).id;
+    next();
+  } catch {
+    res.status(401).json({ message: 'Please log in again' });
+  }
+};
